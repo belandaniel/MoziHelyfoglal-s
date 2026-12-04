@@ -96,16 +96,31 @@ namespace MoziHelyfoglalás
             else
             {
                 Foglalt[helyszam - 1] = true;
-                Console.WriteLine($"{Foglalt[helyszam - 1]} hely sikeresen lefoglalva. A hely ára: {HelyAra(helyszam)} Ft");
+                Console.WriteLine($"{helyszam}. hely sikeresen lefoglalva. A hely ára: {HelyAra(helyszam)} Ft");
             }
-            
         }
 
         // 3. FELADAT – 20 pont
         private static void Lemondas()
         {
-            Console.WriteLine("TODO: egy meglévő foglalás lemondása.");
+            int helyszam = SzamBekeres("Kérem a helyszámot (1-20): ");
+            if (helyszam < 1 || helyszam > 20)
+            {
+                Console.WriteLine("Hiba! 1 és 20 közötti számot kell megadni.");
+                return;
+            }
+            if (Foglalt[helyszam - 1] == false)
+            {
+                Console.WriteLine("Hiba! A hely még nem volt le foglalva.");
+                return;
+            }
+            else
+            {
+                Foglalt[helyszam - 1] = false;
+                Console.WriteLine($"{helyszam}. hely sikeresen lemondva.");
+            }
         }
+
 
         // 4. FELADAT – 25 pont
         private static void Statisztika()
