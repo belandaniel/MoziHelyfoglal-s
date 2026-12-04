@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.InteropServices.WindowsRuntime;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -144,7 +145,20 @@ namespace MoziHelyfoglalás
         // 5. FELADAT – 15 pont
         private static void ElsoSzabadHely()
         {
-            Console.WriteLine("TODO: a legkisebb számú szabad hely megkeresése.");
+            bool vanHely = false;
+            for (int i = 0; i < Foglalt.Length; i++)
+            {
+                if (Foglalt[i] == false)
+                {
+                    Console.WriteLine($"Az első szabad hely: {i + 1}");
+                    vanHely = true;
+                    return;
+                }
+            }
+            if (vanHely == false)
+            {
+                Console.WriteLine("Nincs szabad hely.");
+            }
         }
     }
 }
