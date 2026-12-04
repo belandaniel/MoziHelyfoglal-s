@@ -75,14 +75,29 @@ namespace MoziHelyfoglalás
                 int helyszam = i + 1;
                 string allapot = Foglalt[i] ? "X" : "O";
                 int ar = HelyAra(helyszam);
-                Console.WriteLine($"Hely {helyszam}: Állapot: {allapot}, Ár: {ar} Ft");
+                Console.WriteLine($"Hely {helyszam}: Állapot: {allapot}, Ár: {ar} Ft ");
             }
         }
 
         // 2. FELADAT – 25 pont
         private static void Foglalas()
         {
-            Console.WriteLine("TODO: helyszám bekérése, ellenőrzése, foglalás.");
+            int helyszam = SzamBekeres("Kérem a helyszámot (1-20): ");
+            if (helyszam < 1 || helyszam > 20)
+            {  
+                Console.WriteLine("Hiba! 1 és 20 közötti számot kell megadni.");
+                return;
+            }
+            if (Foglalt[helyszam - 1]==true)
+            {   
+                Console.WriteLine("Hiba! A hely már foglalt.");
+                return;
+            }
+            else
+            {
+                Foglalt[helyszam - 1] = true;
+                Console.WriteLine($"{Foglalt[helyszam - 1]} hely sikeresen lefoglalva. A hely ára: {HelyAra(helyszam)} Ft");
+            }    
         }
 
         // 3. FELADAT – 20 pont
