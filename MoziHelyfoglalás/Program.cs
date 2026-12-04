@@ -97,7 +97,8 @@ namespace MoziHelyfoglalás
             {
                 Foglalt[helyszam - 1] = true;
                 Console.WriteLine($"{Foglalt[helyszam - 1]} hely sikeresen lefoglalva. A hely ára: {HelyAra(helyszam)} Ft");
-            }    
+            }
+            
         }
 
         // 3. FELADAT – 20 pont
